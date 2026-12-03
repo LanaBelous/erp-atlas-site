@@ -1,0 +1,32 @@
+Subject: N.Atlas for our systems — would you work with it?
+
+Dear [Partner contact],
+
+We are looking at N.Atlas from N.Progression. It builds one model of how our systems work — starting with [Dynamics NAV / the systems you support] — and lets an AI assistant answer questions about it, with a reference to the exact source: object, procedure and line in the code, or the configuration and document it came from.
+
+We want it to make the support you provide faster, not to replace it. Our intention is that your consultants and developers use N.Atlas on our systems.
+
+WHAT WE WOULD ASK OF YOU
+1. If we start with NAV: make a text (.txt) export of all application objects from our NAV database — objects only, no data. The setup guide is here: https://erp-atlas.com/#downloads
+2. If we go for the wider model (Full Atlas): take part in the discovery for the systems you support and help us agree which sources go into it.
+3. Join a 30-minute intro call with N.Progression on [date options].
+4. If it works for you, use N.Atlas for our tickets, change requests and projects.
+
+WHAT YOUR TEAM GETS
+- Impact analysis before a change: every caller, dependent customization and integration it touches.
+- Root cause of errors: the condition and field values behind them.
+- Specifications and test scenarios built from the code, exportable to Word.
+- Free N.Atlas training for your developers and consultants.
+- N.Progression works through the existing partner and does not take over the client relationship.
+
+PRACTICALITIES
+- Start for NAV is $50 per named user per month (minimum 3); we will agree together who holds the seats. Full Atlas is priced per project after discovery.
+- N.Atlas does not change our systems; changes and imports stay with you.
+
+Could you let us know by [date] whether you can join the call?
+
+N.Progression contact: sales@nprogression.com
+
+Best regards,
+[Your name]
+[Company]

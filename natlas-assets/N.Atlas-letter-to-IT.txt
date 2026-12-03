@@ -1,0 +1,41 @@
+Subject: N.Atlas — what IT needs to know
+
+Hi [Name],
+
+We are considering N.Atlas from N.Progression. Before we go ahead, here is what it involves on the IT side.
+
+WHAT N.ATLAS IS
+One model (an ontology) of how our systems work — [ERP / CRM / integrations / project trackers / service desk] — built from code, configuration and documents. People use it in a web portal; the corporate AI assistant we already use ([Claude / GitHub Copilot / Cursor / other]) connects to it over MCP. Typical uses: impact analysis before a change, root cause of incidents, documentation, test cases, ticket triage. Every answer points to its source.
+
+TWO OPTIONS
+- Start for NAV: our Dynamics NAV only. Ready-made, live in days, fixed subscription.
+- Full Atlas: all our key systems plus AI agents that automate agreed processes. Scoped after a short discovery.
+
+WHAT WE WOULD SHARE
+- Start for NAV: one text export (.txt) of NAV application objects — code only. No database backup, no records, no transactions, no personal data.
+- Full Atlas: the sources for each system are agreed with IT in discovery and fixed in writing before anything is shared.
+- An NDA is signed first in both cases.
+
+WHAT N.ATLAS DOES NOT DO
+- It does not call an AI model itself: questions run in the AI service we have already approved, under our existing contract.
+- It does not change our systems. Any change is made by our own team or partner.
+- For Start for NAV, it does not connect to our NAV database or servers.
+
+WHAT IT WOULD NEED TO DO
+1. Start for NAV: export the NAV objects to .txt, or ask our NAV partner to do it (a .txt export requires a developer license). The setup guide describes three ways.
+2. Allow our AI client to connect to the N.Atlas remote MCP server. Each user signs in personally.
+3. Confirm the named users.
+4. Full Atlas: name an owner for each system we want in the model and join the discovery.
+
+COMMERCIALS
+- Start for NAV: $50 per named user per month, minimum 3 users.
+- Full Atlas: priced per project; scope and price are agreed before work starts.
+
+NEXT STEP
+A 30-minute intro call with N.Progression. For NAV, the first report on our system arrives within 24 hours after it. Can you join, or name someone from IT who should?
+
+Product page: https://erp-atlas.com
+Contact: N.Progression — sales@nprogression.com
+
+Thanks,
+[Your name]

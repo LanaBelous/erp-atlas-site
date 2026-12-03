@@ -1,0 +1,801 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>html{background:transparent}
+
+/* ===== page (homepage tokens) ===== */
+:root{--brand:#7A2FFF;--brand-hover:#8A4CFF;--brand-line:#D9CCFF;--surface-lav:#F4F0FF;--ptext:#141221;--pmuted:#55506A;--pborder:#E7E3F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{padding:4px 26px 6px;overflow:hidden;font:16px/1.55 Poppins,Roboto,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ptext);background:transparent;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section.block{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h2.sec{font-size:40px;line-height:1.18;font-weight:700;letter-spacing:-.015em;margin-bottom:16px}
+h2.sec em{font-style:normal;color:var(--brand)}
+.sub{font-size:18px;color:var(--pmuted);max-width:780px}
+.review{background:#FFF8E6;border-bottom:1px solid #F3DFA8;font-size:14px;color:#6B4E00;padding:10px 0}
+.steps3{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14.5px;color:var(--pmuted)}
+.steps3 span{display:inline-flex;align-items:center;gap:8px}
+.steps3 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--surface-lav);color:var(--brand);font-size:12px;font-weight:700;display:grid;place-items:center}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.car-cap{font-size:14px;color:var(--pmuted)}
+.car-dots{display:flex;gap:8px}
+.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--brand-line);transition:.2s;cursor:pointer}
+.car-dots span.on{width:24px;border-radius:999px;background:var(--brand)}
+.cta-row{display:flex;gap:16px;margin-top:28px;align-items:center;flex-wrap:wrap}
+.btnp{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;background:var(--brand);color:#fff}
+.btnp:hover{background:var(--brand-hover)}
+.cta-row p{font-size:14px;color:var(--pmuted)}
+
+/* ===== product app (dark demo palette) ===== */
+.frame{position:relative;margin-top:36px}
+.app{
+  --bg:#191a1c;--side:#1c1c1f;--area:#1e1e21;--card:#26262b;--panel:#202024;--field:#2a2a30;
+  --border:rgba(255,255,255,.09);--border-str:rgba(255,255,255,.16);
+  --text:#c9cdd3;--strong:#eef0f3;--muted:#868b93;--faint:#6c717a;
+  --blue:#2f80ed;--blue-soft:rgba(47,128,237,.14);--link:#5aa2f0;--sel:#1a84ff;
+  --purple:#7230ff;--purple-soft:rgba(114,48,255,.16);--lilac:#b79bff;
+  --green:#37c07d;--green-soft:rgba(55,192,125,.13);--amber:#e6a545;--amber-soft:rgba(230,165,69,.13);
+  --red:#f07167;--red-soft:rgba(240,113,103,.12);
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  height:780px;display:flex;flex-direction:column;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",-apple-system,Roboto,Arial,sans-serif;line-height:1.5;
+  border-radius:16px;overflow:hidden;border:1px solid #2c2b33;box-shadow:0 30px 70px -30px rgba(20,0,64,.55)}
+.app .mono{font-family:var(--mono)}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#141517;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;flex:none}
+.topbar .logo{color:#fff;font-weight:700;font-size:14px}
+.topbar .live{display:inline-flex;align-items:center;gap:6px}.topbar .live .d{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.topbar .tpill{border:1px solid rgba(114,48,255,.5);color:var(--lilac);background:rgba(114,48,255,.12);border-radius:999px;padding:4px 11px;font-family:var(--mono);font-size:11.5px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:14px}.topbar .proj{color:#fff}
+.topbar .circ{width:26px;height:26px;border-radius:50%;background:#2f6fd0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.tabbar{display:flex;background:var(--bg);border-bottom:1px solid var(--border);overflow:hidden;flex:none}
+.tabbar .tab{padding:12px 16px;font-size:13.5px;color:var(--muted);border-right:1px solid var(--border);white-space:nowrap}
+.tabbar .tab.on{background:var(--card);color:#fff;box-shadow:inset 0 2px 0 var(--blue)}
+.tabbar .tab .new{font-size:10px;font-weight:700;color:var(--lilac);background:var(--purple-soft);border-radius:999px;padding:1px 6px;margin-left:6px;letter-spacing:.04em}
+.ws{display:grid;grid-template-columns:236px 1fr;flex:1;min-height:0}
+.side{background:var(--side);border-right:1px solid var(--border);padding:14px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.side::-webkit-scrollbar{width:0}
+.side .lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:8px 6px 4px}
+.side .lbl:first-child{margin-top:2px}
+.side .scope{font-family:var(--mono);font-size:11px;color:var(--faint);margin:-2px 6px 4px}
+.it{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid transparent;border-radius:10px;padding:9px 10px;width:100%}
+.it:hover{background:#222226}
+.it .ic{flex:none;width:26px;height:26px;border-radius:8px;background:#26262b;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted)}
+.it b{display:block;color:var(--text);font-size:13px;font-weight:600;line-height:1.3}
+.it span{display:block;font-size:11.5px;color:var(--faint);line-height:1.35;margin-top:2px}
+.it.on{background:#25272e;border-color:var(--border-str);box-shadow:inset 0 0 0 1px rgba(90,162,240,.4)}
+.it.on b{color:var(--strong)}.it.on .ic{background:var(--blue-soft);border-color:rgba(47,128,237,.5);color:var(--link)}
+.it.soon{opacity:.5;cursor:default}.it.soon:hover{background:none}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--area)}
+.tool{display:flex;align-items:flex-end;gap:18px;padding:12px 20px;border-bottom:1px solid var(--border);flex:none}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld .cap{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fld .inp{background:var(--field);border:1px solid var(--border);border-radius:8px;color:var(--strong);font-size:13.5px;padding:7px 12px;min-width:150px;white-space:nowrap}
+.fld .inp.hot{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.tool .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.abtn{font-size:12.5px;border:1px solid var(--border-str);background:#232329;border-radius:8px;padding:7px 12px;color:var(--text);white-space:nowrap}
+.abtn.ai{border-color:rgba(114,48,255,.5);color:var(--lilac);background:var(--purple-soft)}
+.mcp{font-family:var(--mono);font-size:11px;color:var(--faint);border:1px dashed var(--border-str);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.mcp b{color:var(--link);font-weight:500}
+.view{flex:1;overflow:auto;padding:18px 20px 22px}
+.view::-webkit-scrollbar{width:8px}.view::-webkit-scrollbar-thumb{background:#33333a;border-radius:8px}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.ahead h3{font-size:18px;font-weight:600;color:var(--strong)}
+.ahead .q{font-size:13px;color:var(--muted);margin-top:2px}
+.ahead .q b{color:var(--link);font-weight:500}
+.ahead .gen{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+.ahead .gen i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.rail{display:none;gap:8px;overflow-x:auto;padding:10px 12px;background:#141517;border-bottom:1px solid var(--border);flex:none}
+.rail::-webkit-scrollbar{height:0}
+.rc{flex:none;padding:7px 11px;border-radius:999px;font-size:12px;color:var(--muted);background:#212127;border:1px solid var(--border);white-space:nowrap}
+.rc.on{color:#fff;background:var(--blue-soft);border-color:var(--blue)}
+.f-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ptext);font-size:24px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:5}
+.f-arrow:hover{background:#fff;color:var(--brand)}
+.f-arrow.prev{left:-22px}.f-arrow.next{right:-22px}
+
+/* ===== artifact content, dark ===== */
+.app .kpis{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.app .kpi{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:108px}
+.app .kpi b{display:block;font-size:20px;font-weight:700;color:var(--strong);line-height:1.15}
+.app .kpi span{font-size:11.5px;color:var(--muted)}
+.app .kpi.w{border-color:rgba(230,165,69,.35);background:var(--amber-soft)}.app .kpi.w b{color:var(--amber)}
+.app .chips{display:flex;flex-wrap:wrap;gap:6px}
+.app .chip{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--border-str);background:#232329;color:var(--text)}
+.app .chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--link)}
+.app .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid}
+.app .pill.in{color:var(--green);border-color:rgba(55,192,125,.4);background:var(--green-soft)}
+.app .pill.out{color:var(--lilac);border-color:rgba(114,48,255,.45);background:var(--purple-soft)}
+.app .pill.both{color:var(--link);border-color:rgba(47,128,237,.45);background:var(--blue-soft)}
+.app .pill.ok{color:var(--green);border-color:rgba(55,192,125,.4);background:var(--green-soft)}
+.app .pill.err{color:var(--red);border-color:rgba(240,113,103,.4);background:var(--red-soft)}
+.app .pill.w{color:var(--amber);border-color:rgba(230,165,69,.4);background:var(--amber-soft)}
+.app .src{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.app .src::before{content:"↳ ";color:var(--link)}
+.app .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted)}
+.app .legend span{display:inline-flex;align-items:center;gap:8px}
+.app .legend i{display:inline-block;width:24px;border-top:2.5px solid}
+.app .box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
+.app .box h4{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.app .agent{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px;border-radius:10px;background:var(--purple-soft);border:1px solid rgba(114,48,255,.35);font-size:13px}
+.app .agent b{color:var(--lilac);font-weight:600}
+.app .agent .chip{border-color:rgba(114,48,255,.4)}
+
+/* integration map */
+.imap-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.imap{border:1px solid var(--border);border-radius:12px;background:radial-gradient(circle at 50% 45%,#24222c 0,#1b1b1e 70%);overflow-x:auto}
+.imap svg{display:block;width:100%;min-width:820px;height:auto}
+.imap .node{cursor:pointer}
+.imap .node rect.card{fill:#26262b;stroke:rgba(255,255,255,.1);stroke-width:1.2;transition:stroke .15s,fill .15s}
+.imap .node:hover rect.card,.imap .node:focus rect.card{stroke:rgba(255,255,255,.28)}
+.imap .node.on rect.card{stroke:#2f80ed;stroke-width:2;fill:#232a38}
+.imap .node:focus{outline:none}
+.imap .nt{font:600 13.5px "Segoe UI",Roboto,sans-serif;fill:#eef0f3}
+.imap .ns{font:400 11.5px "Segoe UI",Roboto,sans-serif;fill:#868b93}
+.imap .cnt{font:600 11px "Segoe UI",Roboto,sans-serif}
+.imap .ln{fill:none;stroke-width:1.7;transition:opacity .2s,stroke-width .2s}
+.imap .ln.in{stroke:#37c07d}.imap .ln.out{stroke:#b79bff}.imap .ln.dash{stroke:#6c717a;stroke-dasharray:5 5}
+.imap .dot.in{fill:#37c07d}.imap .dot.out{fill:#b79bff}.imap .dot.dash{fill:#868b93}
+.imap .dim{opacity:.1}
+.imap .hl{stroke-width:2.8}
+.ihub-t{font:700 15px "Segoe UI",Roboto,sans-serif;fill:#fff}
+.ihub-s{font:400 12px "Segoe UI",Roboto,sans-serif;fill:#a9a3c4}
+.ihub-l{font:700 10px "Segoe UI",Roboto,sans-serif;fill:#b79bff;letter-spacing:.12em}
+.ihub-m{font:400 11.5px "SF Mono",Consolas,monospace;fill:#d4d7dd}
+.ihub-a{font:500 11.5px "Segoe UI",Roboto,sans-serif;fill:#c9cdd3}
+.idet{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.idet h3{font-size:16px;font-weight:600;color:var(--strong);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.idet .im{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:10px 0 4px;font-size:13px}
+.idet .im small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.idet ul{list-style:none;margin-top:8px}
+.idet li{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--border);font-size:13px}
+.idet .note{margin-top:10px;font-size:13px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 12px}
+.idet .hint{color:var(--muted);font-size:13px;margin-top:4px}
+
+/* treemap */
+.tm-wrap{display:grid;grid-template-columns:1fr 290px;gap:14px}
+.tm{position:relative;height:430px;border-radius:10px;overflow:hidden}
+.tm .c{position:absolute;padding:9px 11px;color:#fff;cursor:pointer;border:2px solid var(--area);border-radius:9px;overflow:hidden;transition:filter .15s}
+.tm .c:hover{filter:brightness(1.15)}
+.tm .c.on{box-shadow:inset 0 0 0 2px #5aa2f0}
+.tm .c b{display:block;font-size:13px;font-weight:600;line-height:1.2}
+.tm .c span{font-size:11.5px;color:rgba(255,255,255,.7)}
+.tm .c.sm b{font-size:11.5px}.tm .c.sm span{display:none}
+.tm-side{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.tm-side h3{font-size:16px;font-weight:600;color:var(--strong)}
+.tm-side .n{color:var(--muted);font-size:12.5px;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:1fr 30px;gap:4px 10px;align-items:center;font-size:12.5px;margin:7px 0}
+.bar .t{height:5px;border-radius:9px;background:#33333a;grid-column:1/-1;overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,#7230ff,#b79bff);border-radius:9px}
+.bar em{font-style:normal;text-align:right;font-weight:600;color:var(--strong);font-family:var(--mono);font-size:12px}
+.find{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.find div{font-size:12.5px;background:var(--amber-soft);color:var(--amber);border-radius:8px;padding:8px 11px}
+
+/* action passport */
+.ap{display:grid;grid-template-columns:200px 22px 1fr 22px 1.2fr;align-items:stretch}
+.ap .arw{display:grid;place-items:center;color:var(--link);font-size:16px}
+.app .box.entry{background:linear-gradient(180deg,#2c2250,#211d30);border-color:rgba(114,48,255,.5)}
+.app .box.entry h4{color:var(--lilac)}
+.box.entry .big{font-size:16px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:8px}
+.box.entry .btnm{display:inline-block;margin-top:4px;background:var(--purple);color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.box.entry p{color:#a9a3c4!important}
+.chk{list-style:none;font-size:13px}
+.chk li{display:flex;flex-direction:column;padding:6px 0;border-top:1px dashed var(--border)}
+.chk li:first-child{border-top:0}
+.chk .l{display:flex;gap:8px;align-items:flex-start;color:var(--strong)}
+.chk .l i{flex:none;width:15px;height:15px;border-radius:4px;background:var(--blue);margin-top:2px;position:relative}
+.chk .l i::after{content:"✓";position:absolute;inset:0;font-size:10px;color:#fff;display:grid;place-items:center;font-style:normal}
+.outc{display:grid;grid-template-rows:auto 1fr;gap:10px}
+.okrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.okc{border:1px solid rgba(55,192,125,.35);background:var(--green-soft);border-radius:10px;padding:9px 11px;font-size:12.5px}
+.okc b{display:block;color:var(--green);font-size:12.5px}
+.errs{border:1px solid rgba(240,113,103,.3);border-radius:10px;padding:9px 11px;background:rgba(240,113,103,.05)}
+.errs .hd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:4px}
+.errs .hd b{color:var(--red)}
+.erow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px;padding:6px 0;border-top:1px solid rgba(240,113,103,.15)}
+.erow q{font-family:var(--mono);font-size:11.5px;color:#f5a39b}
+.erow q::before,.erow q::after{content:""}
+.erow>span:not(.pill){color:var(--muted);font-size:12px;grid-column:1/-1}
+.erow .pill{align-self:start}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.res .box p{font-size:12.5px}
+.res .box .v{font-size:22px;font-weight:700;color:var(--lilac);line-height:1.1}
+
+/* impact */
+.imp{overflow-x:auto}
+.imp svg{display:block;width:100%;min-width:820px;height:auto}
+.imp .col{font:700 10.5px "Segoe UI",Roboto,sans-serif;fill:#868b93;letter-spacing:.1em}
+.imp .nd rect{fill:#26262b;stroke:rgba(255,255,255,.1)}
+.imp .nd.c rect{fill:#2c2250;stroke:rgba(114,48,255,.6)}
+.imp .nd.x rect{fill:rgba(230,165,69,.12);stroke:rgba(230,165,69,.45)}
+.imp .t1{font:600 12.5px "Segoe UI",Roboto,sans-serif;fill:#eef0f3}
+.imp .t2{font:400 10.5px "SF Mono",Consolas,monospace;fill:#6c717a}
+.imp .nd.c .t2{fill:#b79bff}
+.imp .e{fill:none;stroke:rgba(90,162,240,.35);stroke-width:1.5}
+.imp-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;font-size:13px}
+.imp-sum .mono{color:var(--strong)!important;font-size:12px}
+
+/* field trace */
+.ft-q{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;font-size:13px}
+.ft-q .fld{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:8px;background:var(--field);border:1px solid var(--blue);box-shadow:0 0 0 3px var(--blue-soft);color:var(--strong);flex-direction:row}
+.ft{display:grid;grid-template-columns:repeat(3,1fr);row-gap:14px}
+.ft .stp{padding:0 6px}
+.ft .stp .k{display:flex;align-items:center;margin-bottom:8px}
+.ft .stp .k i{width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-style:normal;font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.ft .stp .k em{flex:1;height:2px;background:linear-gradient(90deg,#7230ff,rgba(114,48,255,.15))}
+.ft .stp:nth-child(3n) .k em{visibility:hidden}
+.ft .stp .box{min-height:168px;display:flex;flex-direction:column;gap:5px}
+.ft .stp .box .ty{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac)}
+.ft .stp .box b{font-size:13.5px;font-weight:600;color:var(--strong)}
+.ft .stp .box p{font-size:12.5px;color:var(--muted)}
+.ft .cond{margin-top:auto;font-size:11.5px;background:var(--amber-soft);color:var(--amber);border-radius:7px;padding:5px 8px}
+.side-note{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side-note .box p{font-size:12.5px}
+
+/* tests */
+.tt{width:100%;border-collapse:collapse;font-size:12.5px}
+.tt th{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-str)}
+.tt td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.tt td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--faint);white-space:nowrap}
+.tt tr:hover td{background:#232329}
+.tt-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.tt-top b{color:var(--strong)}
+.exp{display:flex;gap:8px}
+.exp span{font-size:12px;border:1px solid var(--border-str);background:#232329;border-radius:8px;padding:5px 10px}
+
+
+.imap-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.hintl{color:var(--faint)}
+.imap-wrap{position:relative;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#25222f 0,#1b1b1e 62%)}
+.imap{border:0;background:none;overflow-x:auto}
+.imap svg{min-width:760px;max-height:470px}
+.imap .lbl{font:500 11px "Segoe UI",Roboto,sans-serif;paint-order:stroke;stroke:#1c1b20;stroke-width:4px;stroke-linejoin:round;transition:opacity .2s}
+.imap .lbl.in{fill:#5fd39a}.imap .lbl.out{fill:#c7b3ff}.imap .lbl.dash{fill:#868b93}
+.imap .node.dimn{opacity:.4}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:380px;max-width:92%;background:#202024;border-left:1px solid var(--border-str);box-shadow:-24px 0 50px rgba(0,0,0,.45);padding:16px 18px;overflow:auto;transform:translateX(104%);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.drawer.open{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.drawer h3{font-size:15px;font-weight:600;color:var(--strong);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.drawer .x{font-size:20px;line-height:1;color:var(--muted);width:28px;height:28px;border-radius:7px;border:1px solid var(--border)}
+.drawer .dm{font-size:12.5px;margin-bottom:8px}
+.drawer .dm small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.drawer ul{list-style:none}
+.drawer li{display:flex;flex-direction:column;gap:4px;padding:9px 0;border-top:1px solid var(--border);font-size:12.5px}
+.drawer li .pill{align-self:flex-start}
+.drawer .note{margin-top:8px;font-size:12.5px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 10px}
+.task{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sel);color:#fff;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;margin-bottom:14px}
+.task .tl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.task .pill{margin-left:auto;background:rgba(255,255,255,.15)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+.dev{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+.dcol{display:flex;flex-direction:column;gap:12px}
+.ctx{list-style:none}
+.ctx li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:12.5px}
+.ctx li:first-child{border-top:0}
+.ctx .m{color:var(--link);font-size:11.5px}
+.ctx b{color:var(--strong);font-weight:600}
+.app .box.code pre{font-family:var(--mono);font-size:11.8px;line-height:1.65;color:#d4d7dd;white-space:pre;overflow-x:auto;background:#1b1b1f;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+pre .k{color:#c586e0}pre .t{color:#4ec9b0}pre .s{color:#ce9178}
+pre .add{display:inline-block;width:100%;background:rgba(55,192,125,.14);box-shadow:inset 3px 0 0 #37c07d;color:#e9fff3}
+.flow5{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12px}
+.flow5 span{border:1px solid var(--border-str);background:#232329;border-radius:999px;padding:5px 11px}
+.flow5 span.me{border-color:rgba(114,48,255,.5);color:var(--lilac);background:var(--purple-soft)}
+.flow5 i{font-style:normal;color:var(--link)}
+@media (max-width:980px){.dev{grid-template-columns:1fr}}
+@media (max-width:1100px){.f-arrow{display:none}}
+@media (max-width:980px){
+  .ws{grid-template-columns:1fr}.side{display:none}.rail{display:flex}
+  .tm-wrap{grid-template-columns:1fr}
+  .ap{grid-template-columns:1fr}.ap .arw{transform:rotate(90deg);height:24px}
+  .res{grid-template-columns:1fr 1fr}
+  .tool .fld:nth-child(2),.mcp{display:none}
+}
+@media (max-width:640px){
+  h2.sec{font-size:30px}
+  .app{height:720px}
+  .topbar .tpill,.topbar .proj{display:none}
+  .tabbar .tab:not(.on){display:none}
+  .ft{grid-template-columns:1fr}.ft .stp .k em{visibility:hidden}
+  .side-note,.idet .im,.okrow{grid-template-columns:1fr}
+  .idet li{grid-template-columns:1fr}
+  .tt{display:block;overflow-x:auto}
+  .tool{flex-wrap:wrap}.tool .acts{margin-left:0}
+  .ahead .gen{display:none}
+}
+@media (prefers-reduced-motion:reduce){.imap .dot{display:none}}
+</style></head><body>  <div class="frame">
+  <div class="app" id="app">
+    <div class="topbar"><span class="logo">N.Atlas</span><span class="live"><span class="d"></span> Live</span><span class="tpill">○ NAV Support</span>
+      <span class="right"><span class="proj"><b>Project One</b> · 4,930 objects</span><span class="circ">AI</span></span></div>
+    <div class="tabbar"><span class="tab">Welcome</span><span class="tab">✦ NAV Agent</span><span class="tab">◉ NAV X-Ray</span><span class="tab">⚙ Report Builder</span><span class="tab on">◈ Artifacts<span class="new">NEW</span></span></div>
+    <div class="rail" id="rail"></div>
+    <div class="ws">
+      <aside class="side" id="side">
+        <div class="lbl">System maps</div>
+        <button class="it" data-a="imap"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg></span><span><b>Integration map</b><span>14 systems · 46 flows</span></span></button>
+        <button class="it" data-a="fmap"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="10" height="11" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="11" width="6" height="10" rx="1.5"/><rect x="3" y="16" width="10" height="5" rx="1.5"/></svg></span><span><b>Customization map</b><span>756 features · 14 areas</span></span></button>
+        <div class="lbl">Feature artifacts</div>
+        <button class="it" data-a="pass"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h5l2-5 3 10 2-5h4"/></svg></span><span><b>Process discovery</b><span>PE-932.01 · Send e-invoice</span></span></button>
+        <button class="it" data-a="imp"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg></span><span><b>Impact analysis</b><span>Dispatch advice builder</span></span></button>
+        <button class="it" data-a="trace"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h4M14 12h4"/></svg></span><span><b>Field trace</b><span>Customs Declaration No.</span></span></button>
+        <button class="it" data-a="dev"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg></span><span><b>Development &amp; testing</b><span>context for agentic changes</span></span></button>
+        <div class="lbl">Same model, on request</div>
+        <div class="it soon"><span class="ic">!</span><span><b>Incident root cause</b><span>from an error text</span></span></div>
+        <div class="it soon"><span class="ic">&lt;/&gt;</span><span><b>XML / JSON tree</b><span>source of every node</span></span></div>
+        <div class="it soon"><span class="ic">¶</span><span><b>Technical spec</b><span>feature → Word</span></span></div>
+        <div class="it soon"><span class="ic">∑</span><span><b>Customization audit</b><span>dead code, duplicates</span></span></div>
+      </aside>
+      <div class="main">
+        <div class="tool">
+          <div class="fld"><span class="cap">Scope</span><span class="inp" id="t-scope"></span></div>
+          <div class="fld"><span class="cap">Source</span><span class="inp mono" style="font-size:12.5px">export 2026-11-12 · C/AL</span></div>
+          <div class="acts"><span class="mcp" id="t-mcp"></span><span class="abtn ai">✦ Ask NAV Agent</span><span class="abtn">⬇ Word</span></div>
+        </div>
+        <div class="view" id="view">
+          <div class="ahead"><div><h3 id="a-title"></h3><p class="q" id="a-q"></p></div><span class="gen"><i></i>built from code · every fact linked</span></div>
+          <div id="canvas" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="f-arrow prev" id="prev" aria-label="Previous artifact">‹</button>
+  <button class="f-arrow next" id="next" aria-label="Next artifact">›</button>
+  </div>
+  <div class="car-foot"><p class="car-cap" id="cap" aria-live="polite"></p><div class="car-dots" id="dots"></div></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const DIR={in:'into NAV',out:'out of NAV',both:'both ways'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('app').addEventListener('pointerdown',()=>{window.__touched=true;});
+/* ---------- 1. Integration map data ---------- */
+const SYS=[
+ {id:'edi',side:'L',name:'Retail chains (EDI)',sub:'SFTP · per partner',
+  transport:'Files on SFTP, table 50061 «SFTP Setup», one folder per message type. Partners in table 68054 «EDI Partner Setup»: GLN, template, send policy.',
+  trigger:'Every message goes through queue 68053 «EDI Message Queue»: New → Processed → Confirmed / Error / Duplicate / Order created.',
+  flows:[
+   ['in','Retail order: parsed into an EDI order; a newer version archives the old one, duplicates and already invoiced orders are rejected.','Codeunit 72091 «EDI In Message Creator»; tables 50321, 50310; archive 50304, 50250'],
+   ['in','A sales order is created from the EDI order or linked to an existing one; line differences are logged.','Codeunit 77001 «EDI Helper»; tables 50302 «EDI Document Relation», 50053 «EDI Sales Line Difference»'],
+   ['in','Receipt confirmation from the chain: note number and date are written to the order’s transport card.','Codeunit 72091 → table 50137 «Document Info»'],
+   ['out','Order response: accepted as is, changed, or rejected.','Codeunit 72090 «EDI Out Message Creator»; field values from codeunit 71631'],
+   ['out','Dispatch advice with the pallets loaded on the truck.','Codeunit 72090 «EDI Out Message Creator»'],
+   ['out','Invoice from a posted sales invoice; a separate message for a corrective credit memo.','Codeunit 72090; action on page 132 «Posted Sales Invoice»']]},
+ {id:'mkt',side:'L',name:'Marketplace',sub:'REST API',
+  transport:'API calls from NAV. Switched on by «Marketplace Integration Enabled» in Sales Setup, together with marketplace customer, destination location and order type.',
+  trigger:'Each marketplace order is a line in queue 50082 «Marketplace Sales Queue»; its status shows the step.',
+  flows:[
+   ['in','New marketplace orders → status New.','Table 50082 «Marketplace Sales Queue»'],
+   ['out','Transfer of goods to the marketplace warehouse: transfer order created and posted.','Table 50082; transfer order'],
+   ['out','Sales order for the marketplace customer; such an order cannot be deleted.','Codeunit 72002 «Sales Mgt. Ext», CreateSalesOrders'],
+   ['out','On release, a supply is created; orders and boxes are added to it.','Table 50082'],
+   ['in','Order and box stickers: file and barcode.','Table 50082'],
+   ['out','Supply handed over for delivery → SupplyCompleted.','Table 50082']]},
+ {id:'pos',side:'L',name:'Retail POS',sub:'API · scheduled run',
+  transport:'Codeunit 50000 «API Mgt.», RunIntegrationPOS. Enabled in Inventory Setup with location, POS customer, bank account, journal and credentials.',
+  trigger:'Scheduled run; a document loaded twice is found and not duplicated.',
+  flows:[
+   ['in','Retail sales and returns → sales orders and return orders, posted at once; a return is linked to its original shipment.','Codeunit 50000 «API Mgt.»'],
+   ['in','Till revenue → general journal lines.','Codeunit 50000 «API Mgt.»'],
+   ['in','Cash collection → journal lines to the collection account.','Codeunit 50000 «API Mgt.»'],
+   ['out','After each step, a processing status goes back to the POS system.','Codeunit 50000 «API Mgt.»']]},
+ {id:'einv',side:'L',name:'E-invoicing operator',sub:'XML via SFTP',
+  transport:'Queue 68052 «E-Doc Queue»; XML in the regulator’s format goes to the operator’s SFTP. Setup 68050, partners 68051.',
+  trigger:'Actions «Send via e-invoicing», «Send e-waybill», «Send carrier order» on the sales order and order list; can run for a group of orders.',
+  flows:[
+   ['out','Sales e-invoice.','Codeunit 69306 «E-Invoice XML Creator»'],
+   ['out','Corrective invoice.','Codeunit 70102 «Corrective Invoice XML Creator»'],
+   ['out','Delivery note.','Codeunit 70103 «Delivery Note XML Creator»'],
+   ['out','E-waybill, carrier order and forwarding instruction — from the order’s transport card.','Table 50137 «Document Info»'],
+   ['in','Operator responses with statuses; the last one is visible in the queue list.','Codeunit 50016 «E-Doc Helper»; page 68052'],
+   ['in','Incoming vendor e-invoices → purchase order: vendor found by VAT ID, lines matched to vendor items.','Codeunit 50016 «E-Doc Helper»']]},
+ {id:'dex',side:'L',name:'Doc exchange portal',sub:'API · token auth',
+  transport:'Procedures in codeunit 50000 «API Mgt.»; token from codeunit 90100 «Doc Exchange Mgt.», keys in setup 68050.',
+  trigger:'Collection of new events from the portal.',
+  flows:[
+   ['out','Request for new events and documents.','Codeunit 50000, codeunit 90100'],
+   ['in','Document found by invoice / credit memo number and date; portal status and event IDs written to the customer ledger entry — you see whether the customer signed.','Table 21 «Cust. Ledger Entry», UpdateCLE']]},
+ {id:'tax',side:'L',name:'Tax authority',sub:'XML files · manual',
+  transport:'Files the accountant submits; NAV has no direct channel.',
+  trigger:'Export reports run by the user.',
+  flows:[
+   ['out','Purchase and sales VAT ledgers to a file.','Report 12460 «VAT Ledger Export»'],
+   ['out','VAT ledger as XML.','Report 12461 «VAT Ledger Export XML»']]},
+ {id:'xls',side:'L',name:'Excel files',sub:'manual import / export',
+  transport:'The user picks a file in NAV.',
+  trigger:'Actions on document pages.',
+  flows:[
+   ['in','Customs declarations into a purchase order: item, quantity, declaration no.; quantity must match the receipt.','Codeunit 72004 «Purchase Mgt. Ext», ImportExcelCustDec'],
+   ['in','Sales order lines.','Report 50733 «Import from Excel»'],
+   ['in','Production plan into the planning worksheet.','Page 99000852 «Planning Worksheet»'],
+   ['in','Physical counts, lot numbers for transfers, sales prices.','Page 7326; table 7002 «Sales Price»'],
+   ['out','Reconciliation statements with customers and vendors (Excel, PDF).','Reports 14910, 14911']]},
+ {id:'tpl',side:'R',name:'3PL warehouse',sub:'XML · SFTP',
+  transport:'XML export; return messages are picked up from SFTP.',
+  trigger:'Action «Export XML to warehouse» on the order; import of tracing messages.',
+  flows:[
+   ['out','Sales or transfer order as XML.','Codeunit 50160 «Tracking Mgt.»'],
+   ['out','Order header, items, items per location as XML.','Reports 50708, 50712, 50003'],
+   ['in','Messages with lots and customs declarations: quantities checked, order line tracking rebuilt.','Table 50063 «Tracing Message Queue»; codeunit 78229 «Tracing Import»']]},
+ {id:'scan',side:'R',name:'Warehouse scanners',sub:'mobile WMS',
+  transport:'Terminal requests handled by codeunits 50300–50303 «MOB WMS … Ext».',
+  trigger:'Warehouse staff and forklift drivers at work.',
+  flows:[
+   ['in','Registrations: pallet to put-away, pallet from production, counts by pallet / bin / item, pallet to pick, pallet onto truck.','Codeunit 50303 «MOB WMS Adhoc Registr. Ext»; scans in table 50248'],
+   ['out','Forklift tasks: take — move — pick — deliver.','Tables 50247 «Pallet Move Operation», 50708 «Pallet Task»'],
+   ['both','Operator state: current pallet, bin, truck.','Table 50708 «Pallet Task»']]},
+ {id:'bank',side:'R',name:'Bank',sub:'statement files',
+  transport:'The user loads the statement file.',
+  trigger:'Import and transfer reports.',
+  flows:[
+   ['in','Statement import and transfer to journal; after posting, line status updates and links can be removed.','Reports 14937, 14938; codeunit 72006 «Bank Statement Mgt.»'],
+   ['in','Currency exchange rates. File source not identified in code.','Report 14900 «Import Currency Exch. Rate»']]},
+ {id:'reg',side:'R',name:'Company registry',sub:'API · by VAT ID',
+  transport:'Codeunit 50000 «API Mgt.».',
+  trigger:'Action «Update from registry» on customer and vendor cards; batch update for a list.',
+  flows:[
+   ['out','Counterparty VAT ID.','Codeunit 50000 «API Mgt.»'],
+   ['in','Address by parts, registration numbers, activity codes, status and liquidation date. A flag blocks overwriting.','Pages 21 «Customer Card», 26 «Vendor Card»']]},
+ {id:'risk',side:'R',name:'Credit-risk service',sub:'API · by VAT ID',
+  transport:'Codeunit 50000 «API Mgt.».',
+  trigger:'Actions on customer and vendor cards.',
+  flows:[
+   ['out','Counterparty VAT ID.','Codeunit 50000 «API Mgt.»'],
+   ['in','Express rating: green / yellow / red → customer field «Traffic Light».','Table 18 «Customer»'],
+   ['in','Account suspensions, enforcement proceedings, insolvency records.','Table 50000 «Risk API Info»']]},
+ {id:'json',side:'R',name:'Unknown receiver',sub:'JSON · not named in code',verify:true,
+  transport:'Procedures tagged EV002 in codeunit 50000 «API Mgt.».',
+  trigger:'Not found in code.',
+  flows:[['out','Items, fixed assets, customers, vendors, contracts, banks, locations, accounts; sales, purchases, production consumption and output.','Codeunit 50000 «API Mgt.»']],
+  note:'Who receives these files is not visible in NAV code. N.Atlas flags it as a question for the client.'},
+ {id:'bi',side:'R',name:'BI platform',sub:'analytics',dashed:true,verify:true,
+  transport:'Name translations for BI are maintained in NAV. How BI pulls data is not visible in NAV code.',
+  trigger:'Action «Translation for BI» on customer, vendor and order type cards.',
+  flows:[['out','Name translations for BI reports.','Page 50307 «BI Translations»']],
+  note:'The link exists, but the exchange method is outside NAV. Marked for verification.'}
+];
+const GATES=['50000 «API Mgt.»','68053 «EDI Message Queue»','68052 «E-Doc Queue»','50082 «Marketplace Queue»','50063 «Tracing Queue»'];
+
+const LBL={edi:['orders, receipt notes','replies, dispatch, invoices'],mkt:['new orders, stickers','transfers, supplies'],pos:['retail sales, cash','processing status'],
+ einv:['statuses, vendor invoices','e-invoices, waybills'],dex:['document statuses','event requests'],tax:['','VAT ledgers'],xls:['declarations, plans, counts','reconciliations'],
+ tpl:['lots, declarations','orders, items'],scan:['put-away, pick scans','forklift tasks'],bank:['statements, rates',''],reg:['address, registry data','VAT ID'],
+ risk:['rating, insolvency','VAT ID'],json:['','master data, entries'],bi:['','name translations']};
+const RING=['edi','mkt','pos','tpl','scan','bank','tax','einv','dex','xls','reg','risk','json','bi'];
+function renderIMap(c){
+  c.innerHTML=`
+  <div class="imap-top">
+    <div class="legend"><span><i style="border-color:#37c07d"></i>into NAV</span><span><i style="border-color:#b79bff"></i>out of NAV</span><span><i style="border-color:#6c717a;border-top-style:dashed"></i>exchange method not visible in code</span></div>
+    <div class="chips" role="group" aria-label="Filter flows">
+      <button class="chip" aria-pressed="true" data-f="all">All</button>
+      <button class="chip" aria-pressed="false" data-f="in">Into NAV</button>
+      <button class="chip" aria-pressed="false" data-f="out">Out of NAV</button>
+      <button class="chip" aria-pressed="false" data-f="verify">To verify</button>
+    </div>
+  </div>
+  <div class="imap-wrap"><div class="imap" id="imap"></div><aside class="drawer" id="drawer" aria-live="polite"></aside></div>`;
+  const W=1040,H=500,CX=520,CY=250,NW=200,NH=42,HW=190,HH=330,PAD=8,LBLW=160,STEP=18,ESP=44;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Integration map of the NAV database'});
+  const defs=el('defs');
+  const g=el('linearGradient',{id:'hubg',x1:0,y1:0,x2:0,y2:1});g.appendChild(el('stop',{offset:0,'stop-color':'#33275e'}));g.appendChild(el('stop',{offset:1,'stop-color':'#1f1b2c'}));defs.appendChild(g);
+  [['ai','#37c07d'],['ao','#b79bff'],['ad','#6c717a']].forEach(([id,col])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'});m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z',fill:col}));defs.appendChild(m);});
+  svg.appendChild(defs);
+  const linkL=el('g'),labL=el('g'),nodeL=el('g');svg.appendChild(linkL);svg.appendChild(labL);
+  const HX=CX-HW/2,HY=CY-HH/2;
+  const hub=el('g');
+  hub.appendChild(el('rect',{x:HX,y:HY,width:HW,height:HH,rx:18,fill:'url(#hubg)',stroke:'rgba(114,48,255,.6)','stroke-width':1.3}));
+  hub.appendChild(el('text',{x:CX,y:HY+34,'text-anchor':'middle',class:'ihub-t'},'Dynamics NAV'));
+  hub.appendChild(el('text',{x:CX,y:HY+52,'text-anchor':'middle',class:'ihub-s'},'customized database'));
+  hub.appendChild(el('line',{x1:HX+16,x2:HX+HW-16,y1:HY+70,y2:HY+70,stroke:'rgba(255,255,255,.12)'}));
+  hub.appendChild(el('text',{x:HX+16,y:HY+92,class:'ihub-l'},'EXCHANGE GATEWAYS'));
+  ['API Mgt.','EDI Message Queue','E-Doc Queue','Marketplace Queue','Tracing Queue'].forEach((t,i)=>{
+    const y=HY+104+i*30;hub.appendChild(el('rect',{x:HX+12,y,width:HW-24,height:24,rx:6,fill:'rgba(255,255,255,.07)'}));
+    hub.appendChild(el('text',{x:HX+22,y:y+16,class:'ihub-m'},t));});
+  hub.appendChild(el('text',{x:CX,y:HY+HH-18,'text-anchor':'middle',class:'ihub-s'},'Sales · WMS · Finance · VAT'));
+  svg.appendChild(hub);svg.appendChild(nodeL);
+  function rpath(pts,r){let d=`M${pts[0][0]},${pts[0][1]}`;
+    for(let i=1;i<pts.length-1;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],[x2,y2]=pts[i+1];
+      const l1=Math.hypot(x1-x0,y1-y0),l2=Math.hypot(x2-x1,y2-y1),rr=Math.min(r,l1/2,l2/2);
+      if(rr<0.5){d+=` L${x1},${y1}`;continue;}
+      const ax=x1-(x1-x0)/l1*rr,ay=y1-(y1-y0)/l1*rr,bx=x1+(x2-x1)/l2*rr,by=y1+(y2-y1)/l2*rr;
+      d+=` L${ax},${ay} Q${x1},${y1} ${bx},${by}`;}
+    const L=pts[pts.length-1];return d+` L${L[0]},${L[1]}`;}
+  const nodes={};
+  RING.forEach((id,idx)=>{
+    const s=SYS.find(x=>x.id===id);
+    const side=idx<7?1:-1, i=idx<7?idx:idx-7;          // right column: idx 0..6; left: 7..13 (bottom→top in RING)
+    const row=side>0?i:6-i;
+    const ny=40+row*70, nx=side>0?W-PAD-NW/2:PAD+NW/2;
+    const cardEdge=side>0?W-PAD-NW-2:PAD+NW+2;
+    const hubEdge=side>0?HX+HW+2:HX-2;
+    const ent=CY+(row-3)*ESP;
+    const k=row<3?(2-row):row>3?(row-4):0;              // farthest from centre turns closest to the hub
+    const bus=cardEdge-side*(LBLW+k*STEP);
+    const up=row<3?1:row>3?-1:0;                        // 1: goes down to hub, -1: goes up
+    const nIn=s.flows.some(f=>f[0]!=='out'),nOut=s.flows.some(f=>f[0]!=='in'),both=nIn&&nOut;
+    const gl=el('g',{'data-id':id}),gb=el('g',{'data-id':id});
+    const [li,lo]=LBL[id];
+    const put=(dir)=>{
+      const cls=s.dashed?'dash':dir, o=both?(dir==='in'?-4:4):0;
+      const bx=bus-side*(up===1?-o:up===-1?o:0);
+      const pts=up===0?[[cardEdge,ny+o],[hubEdge,ent+o]]:[[cardEdge,ny+o],[bx,ny+o],[bx,ent+o],[hubEdge,ent+o]];
+      const seq=dir==='in'?pts:pts.slice().reverse();
+      gl.appendChild(el('path',{d:rpath(seq,8),class:'ln '+cls,'data-dir':dir,'marker-end':`url(#${cls==='in'?'ai':cls==='out'?'ao':'ad'})`}));
+      const txt=dir==='in'?li:lo;if(!txt)return;
+      const ty=(dir==='in'||!both)?ny+o-6:ny+o+14;
+      gb.appendChild(el('text',{x:cardEdge-side*8,y:ty,'text-anchor':side>0?'end':'start',class:'lbl '+cls,'data-dir':dir},txt));
+    };
+    if(nIn)put('in'); if(nOut)put('out');
+    linkL.appendChild(gl);labL.appendChild(gb);
+    const ng=el('g',{class:'node',tabindex:0,role:'button','aria-label':s.name,'data-id':id});
+    const x=nx-NW/2,y=ny-NH/2;
+    ng.appendChild(el('rect',{x,y,width:NW,height:NH,rx:10,class:'card'}));
+    ng.appendChild(el('rect',{x:x+10,y:ny-11,width:22,height:22,rx:7,fill:s.verify?'rgba(230,165,69,.16)':'rgba(114,48,255,.2)'}));
+    ng.appendChild(el('text',{x:x+21,y:ny+4,'text-anchor':'middle',style:`font:700 10px Roboto,sans-serif;fill:${s.verify?'#e6a545':'#b79bff'}`},s.verify?'?':s.name.replace(/[^A-Za-z0-9 ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()));
+    ng.appendChild(el('text',{x:x+40,y:ny-2,class:'nt'},s.name));
+    ng.appendChild(el('text',{x:x+40,y:ny+13,class:'ns'},s.sub));
+    nodeL.appendChild(ng);
+    nodes[id]={ng,gl,gb,s};
+    const go=()=>select(id);
+    ng.addEventListener('click',go);ng.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  c.querySelector('#imap').appendChild(svg);
+  const dr=c.querySelector('#drawer');
+  let filter='all',cur=null;
+  function apply(){
+    for(const k in nodes){const {ng,gl,gb,s}=nodes[k];
+      ng.classList.toggle('on',k===cur);
+      ng.classList.toggle('dimn',!!cur&&k!==cur||(!cur&&filter==='verify'&&!s.verify));
+      [...gl.children,...gb.children].forEach(p=>{
+        let show=true;
+        if(cur)show=k===cur;
+        else if(filter==='verify')show=!!s.verify;
+        else if(filter!=='all')show=p.dataset.dir===filter;
+        p.classList.toggle('dim',!show);
+        if(p.tagName==='path')p.classList.toggle('hl',k===cur);
+      });}
+  }
+  function select(id){
+    cur=cur===id?null:id;apply();
+    if(!cur){dr.classList.remove('open');return;}
+    const s=nodes[cur].s;
+    dr.innerHTML=`<div class="dh"><h3>${esc(s.name)} ${s.verify?'<span class="pill w">to verify</span>':''}</h3><button class="x" aria-label="Close">×</button></div>
+      <div class="dm"><small>Transport and setup</small>${esc(s.transport)}</div>
+      <div class="dm"><small>How the exchange starts</small>${esc(s.trigger)}</div>
+      <ul>${s.flows.map(f=>`<li><span class="pill ${f[0]}">${DIR[f[0]]}</span><div>${esc(f[1])}<div class="src">${esc(f[2])}</div></div></li>`).join('')}</ul>
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}`;
+    dr.classList.add('open');dr.scrollTop=0;
+    dr.querySelector('.x').onclick=()=>select(cur);
+  }
+  window.__imapSelect=select;
+  c.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;cur=null;dr.classList.remove('open');c.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();}));
+}
+
+/* ---------- 2. Customization map ---------- */
+const BLOCKS=[
+ ['Platform & service',145,[['Microsoft test library',77],['Utilities & data maintenance',30],['C/AL test tools',21],['Notifications & attachments',9],['Users, roles, access',8]],'98 of 145 are test tooling, not business functionality.'],
+ ['Warehouse (WMS)',100,[['Put-away & bins',28],['Transfers, reservations, other',26],['Picking',16],['Physical inventory',12],['Mobile WMS & users',10],['Pallets & forklifts',8]]],
+ ['Items & inventory',77,[['Entries, valuation, reporting',29],['Item card, variants, barcodes',15],['Reservation',13],['Tracking & lots',12],['Minimum stock & planning',5],['Transfers',3]]],
+ ['E-documents & EDI',75,[['Data-correction pages (mislabelled)',29],['EDI: ORDERS, DESADV, ORDRSP',27],['File exchange: XML, Excel',19]],'29 features were catalogued as “e-doc status”; the code shows they are direct data-correction pages.'],
+ ['Shipping & transport',52,[['Shipping documents & print forms',32],['Shipping & loading',12],['Carriers, drivers, trucks',8]]],
+ ['Payments & settlements',48,[['Contracts, reconciliation, debt',19],['Cash & advances',9],['Bank & statements',8],['Payment application',8],['Currency',4]]],
+ ['Production',47,[['Print forms & recipes',null],['Production operations entry',null],['Output statistics',null],['BOMs, lots, families',null],['Other production features',14]]],
+ ['Sales',46,[['Order entry & document',20],['Sales statistics',13],['Prices & discounts',7],['Posting & document originals',6]]],
+ ['Customers & CRM',37,[['Contacts, campaigns, external services',14],['Addresses & postcodes',12],['Trade levels, credit, claims',11]]],
+ ['Purchasing & customs',34,[['Purchase documents',13],['Vendor settlements & reporting',12],['Customs declarations',9]]],
+ ['Finance & fixed assets',32,[['Posting & posting groups',10],['G/L & reporting',10],['Fixed assets',9],['Dimensions',3]]],
+ ['HR & payroll',29,[['Employees & HR setup',15],['Payroll calculation',14]],'Payroll features are standard localization objects, not customer modifications.'],
+ ['VAT',20,[['Setup & checks',10],['VAT ledgers & reporting',8],['Prepayment VAT',2]]],
+ ['Unclassified',14,[],'No clear purpose found in code — candidates for clean-up.']
+];
+function squarify(items,x,y,w,h){
+  const total=items.reduce((s,i)=>s+i.v,0),out=[];
+  let rest=items.slice(),X=x,Y=y,Wd=w,Ht=h;
+  const scale=(w*h)/total;
+  rest.forEach(i=>i.a=i.v*scale);
+  function worst(row,len){const s=row.reduce((a,b)=>a+b.a,0),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(len*len*mx/(s*s),(s*s)/(len*len*mn));}
+  while(rest.length){
+    const len=Math.min(Wd,Ht);let row=[rest[0]],i=1;
+    while(i<rest.length&&worst(row.concat(rest[i]),len)<=worst(row,len)){row.push(rest[i]);i++;}
+    const s=row.reduce((a,b)=>a+b.a,0);
+    if(Wd>=Ht){const cw=s/Ht;let cy=Y;row.forEach(r=>{const ch=r.a/cw;out.push({...r,x:X,y:cy,w:cw,h:ch});cy+=ch;});X+=cw;Wd-=cw;}
+    else{const rh=s/Wd;let cx=X;row.forEach(r=>{const rw=r.a/rh;out.push({...r,x:cx,y:Y,w:rw,h:rh});cx+=rw;});Y+=rh;Ht-=rh;}
+    rest=rest.slice(row.length);
+  }
+  return out;
+}
+function renderFMap(c){
+  const total=BLOCKS.reduce((s,b)=>s+b[1],0);
+  c.innerHTML=`<div class="kpis">
+    <div class="kpi"><b>${total}</b><span>custom features found</span></div>
+    <div class="kpi"><b>${BLOCKS.length}</b><span>business areas</span></div>
+    <div class="kpi"><b>1</b><span>area per feature, no overlaps</span></div>
+    <div class="kpi w"><b>98 + 14</b><span>test tooling + unclassified</span></div></div>
+    <div class="tm-wrap"><div class="tm" id="tm"></div><div class="tm-side" id="tms"></div></div>`;
+  const tm=c.querySelector('#tm');
+  const draw=()=>{
+    if(!tm.isConnected)return;
+    tm.innerHTML='';const W=tm.clientWidth,H=tm.clientHeight;
+    const items=BLOCKS.map((b,i)=>({v:b[1],i}));
+    squarify(items,0,0,W,H).forEach(r=>{
+      const b=BLOCKS[r.i];const d=document.createElement('div');
+      const t=(b[1]-14)/(145-14);
+      const light=b[0]==='Unclassified';
+      d.className='c'+(r.w<110||r.h<54?' sm':'');
+      d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${light?'#34353c':`hsl(${258+t*4} ${38+t*42}% ${24+t*24}%)`}`;
+      d.innerHTML=`<b>${esc(b[0])}</b><span>${b[1]} features</span>`;
+      d.tabIndex=0;d.setAttribute('role','button');
+      d.onclick=()=>sel(r.i);d.onkeydown=e=>{if(e.key==='Enter')sel(r.i)};
+      d.dataset.i=r.i;tm.appendChild(d);
+    });
+    sel(cur);
+  };
+  let cur=1;
+  function sel(i){
+    cur=i;tm.querySelectorAll('.c').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+    const b=BLOCKS[i];const mx=Math.max(1,...b[2].map(g=>g[1]||0));
+    c.querySelector('#tms').innerHTML=`<h3>${esc(b[0])}</h3><p class="n">${b[1]} features · ${(b[1]/total*100).toFixed(1)}% of all customization</p>
+      ${b[2].map(g=>`<div class="bar"><span>${esc(g[0])}</span><em>${g[1]??'·'}</em><div class="t"><i style="width:${g[1]?g[1]/mx*100:18}%"></i></div></div>`).join('')||'<p class="n">No sub-groups.</p>'}
+      ${b[3]?`<div class="find"><div>${esc(b[3])}</div></div>`:''}
+      <p class="src" style="margin-top:12px">each feature → objects, fields, description</p>`;
+  }
+  draw();
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!tm.isConnected){ro.disconnect();return;}draw();});ro.observe(tm);}
+}
+
+/* ---------- 3. Process discovery ---------- */
+function renderPass(c){
+  c.innerHTML=`
+  <div class="ap">
+    <div class="box entry"><h4>Entry point</h4>
+      <div class="big">Posted Sales Invoice</div>
+      <span class="btnm">Send e-invoice</span>
+      <p style="font-size:13px;color:#DDD3F7;margin-top:12px">Starts the process: what runs, what is checked, what is written and sent.</p>
+      <p class="src" style="margin-top:10px">Page 132 · action SendEInvoice</p></div>
+    <div class="arw">→</div>
+    <div class="box"><h4>Preconditions · must be true</h4>
+      <ul class="chk">
+        <li><span class="l"><i></i>Customer is set up for e-invoicing</span><span class="src">Customer.«E-Invoice» = Yes</span></li>
+        <li><span class="l"><i></i>Invoice has not been sent yet</span><span class="src">«E-Invoice Sent» = No</span></li>
+        <li><span class="l"><i></i>Customer VAT registration no. is filled</span><span class="src">Customer.«VAT Registration No.» ≠ ''</span></li>
+        <li><span class="l"><i></i>Web-service endpoint exists in setup</span><span class="src">E-Doc Setup.«Endpoint URL»</span></li>
+        <li><span class="l"><i></i>Every line has a unit of measure</span><span class="src">Sales Invoice Line.«Unit of Measure Code»</span></li>
+      </ul></div>
+    <div class="arw">→</div>
+    <div class="outc">
+      <div class="okrow">
+        <div class="okc"><b>✓ Success · prices incl. VAT</b>Amounts recalculated from gross; VAT block built per line.</div>
+        <div class="okc"><b>✓ Success · prices excl. VAT</b>Net amounts as posted; VAT summary only at document level.</div>
+      </div>
+      <div class="errs">
+        <div class="hd"><b>16 stop conditions</b><span class="mono">4 shown</span></div>
+        <div class="erow"><q>E-invoice for invoice %1 has already been sent.</q><span class="pill err">stop</span><span>when «E-Invoice Sent» = Yes</span></div>
+        <div class="erow"><q>VAT Registration No. must have a value in Customer.</q><span class="pill err">stop</span><span>when customer VAT ID is blank</span></div>
+        <div class="erow"><q>Endpoint URL is not specified.</q><span class="pill err">stop</span><span>when E-Doc Setup has no URL for the company</span></div>
+        <div class="erow"><q>The service returned an error: %1</q><span class="pill err">stop</span><span>when HTTP response status ≠ 200</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="res">
+    <div class="box"><h4>Data written</h4><p>«E-Invoice Sent», «E-Invoice No.», «Sent Date-Time» on the posted invoice — and where each value comes from.</p></div>
+    <div class="box"><h4>Document</h4><div class="v">224</div><p>XML elements; 23 appear only under specific conditions.</p></div>
+    <div class="box"><h4>Integration</h4><p>HTTP call to the e-invoice web service: address, request body, required parameters.</p></div>
+    <div class="box"><h4>User interface</h4><p>Confirmation question before sending, result message after.</p></div>
+  </div>
+  <div class="agent"><b>Your AI agent builds on this:</b><span class="chip">18 test cases</span><span class="chip">technical specification</span><span class="chip">impact of a change</span><span class="chip">why a user got an error</span></div>`;
+}
+
+/* ---------- 4. Impact analysis ---------- */
+function renderImp(c){
+  c.innerHTML=`<div class="imp-sum"><span style="font-weight:600">Planned change:</span><span class="mono" style="color:var(--text)">procedure that builds the dispatch advice for retail chains · Codeunit 72090</span>
+    <span class="pill out">3 entry points</span><span class="pill out">5 scenarios</span><span class="pill out">4 data objects</span><span class="pill out">1 external system</span><span class="pill w">2 other modifications</span></div>
+    <div class="imp" id="imp"></div>
+    <div class="agent" style="margin-top:14px"><b>Before you change it:</b> a regression set of 5 test cases is ready, and the two other modifications that share this data are listed with their owners’ objects.</div>`;
+  const cols=[
+    ['CHANGE',[{t:'Dispatch advice builder',s:'Codeunit 72090',c:1}]],
+    ['CALLED FROM',[{t:'Posting a warehouse shipment',s:'standard + added condition'},{t:'Truck marked loaded on scanner',s:'Codeunit 50303'},{t:'Manual resend from the queue',s:'Page 68053'}]],
+    ['SCENARIOS AFFECTED',[{t:'Full delivery → advice sent',s:'success'},{t:'Partial delivery → advice sent',s:'success'},{t:'Stops: chain partner not set up',s:'error'},{t:'Stops: no pallets on the truck',s:'error'},{t:'Skipped: advice already sent',s:'no action'}]],
+    ['DATA & DOCUMENTS',[{t:'Dispatch advice file (XML)',s:'outgoing document'},{t:'EDI message queue',s:'Table 68053'},{t:'Order transport card',s:'Table 50137'},{t:'Pallet tasks',s:'Table 50708',x:1}]],
+    ['SYSTEMS & OTHER MODS',[{t:'Retail chains (EDI)',s:'file over SFTP'},{t:'Warehouse pallets (scanners)',s:'other modification',x:1},{t:'Transport card',s:'other modification',x:1}]]
+  ];
+  const edges=[[0,0,1,0],[0,0,1,1],[0,0,1,2],[1,0,2,0],[1,0,2,1],[1,1,2,0],[1,1,2,3],[1,2,2,4],[1,0,2,2],
+    [2,0,3,0],[2,1,3,0],[2,0,3,1],[2,2,3,1],[2,3,3,3],[2,4,3,1],[2,0,3,2],[3,0,4,0],[3,1,4,0],[3,3,4,1],[3,2,4,2]];
+  const W=1100,NW=190,NH=46,gap=(W-NW*5)/4,H=330;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Impact analysis graph'});
+  const pos=cols.map((col,ci)=>{const x=ci*(NW+gap);const n=col[1].length;const tot=n*NH+(n-1)*14;const y0=34+(H-34-tot)/2;
+    svg.appendChild(el('text',{x:x,y:16,class:'col'},col[0]));
+    return col[1].map((nd,i)=>({x,y:y0+i*(NH+14),nd}));});
+  const eg=el('g');svg.appendChild(eg);
+  edges.forEach(([a,i,b,j])=>{const p=pos[a][i],q=pos[b][j];const x1=p.x+NW,y1=p.y+NH/2,x2=q.x,y2=q.y+NH/2,m=(x1+x2)/2;
+    eg.appendChild(el('path',{class:'e',d:`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`}));});
+  pos.forEach(col=>col.forEach(({x,y,nd})=>{
+    const g=el('g',{class:'nd'+(nd.c?' c':'')+(nd.x?' x':'')});
+    g.appendChild(el('rect',{x,y,width:NW,height:NH,rx:10}));
+    g.appendChild(el('text',{x:x+12,y:y+19,class:'t1'},nd.t));
+    g.appendChild(el('text',{x:x+12,y:y+35,class:'t2'},nd.s));
+    svg.appendChild(g);}));
+  c.querySelector('#imp').appendChild(svg);
+}
+
+/* ---------- 5. Field trace ---------- */
+function renderTrace(c){
+  const st=[
+    ['Entered','Purchase order','Excel import of customs declarations: item, quantity, declaration no.','Codeunit 72004 · ImportExcelCustDec','Quantity must equal the received quantity'],
+    ['Validated','Purchase line','Declaration no. is checked against the line and copied to item tracking.','Table 39 · OnValidate','Blank if the item is not tracked by lot'],
+    ['Posted','Item ledger entry','On receipt, the value moves with the lot into the ledger.','Codeunit 22 (std) · copied implicitly',''],
+    ['Checked','3PL tracing message','Inbound message from the 3PL warehouse: quantities reconciled by declaration.','Codeunit 78229 · Tracing Import','Mismatch → message stays in status Error'],
+    ['Copied','Posted sales shipment','Lot and declaration carried to the shipment line.','Codeunit 80 (std) + modification',''],
+    ['Sent','Outgoing e-invoice','Written into the XML node of each invoice line.','Codeunit 69306 · E-Invoice XML Creator','Node appears only for imported goods']
+  ];
+  c.innerHTML=`<div class="ft-q"><span style="font-weight:600">Field:</span><span class="fld">Customs Declaration No.</span><span style="color:var(--muted);font-size:14px">— where it is entered, what checks it passes, which tables and documents it ends up in</span></div>
+  <div class="ft">${st.map((s,i)=>`<div class="stp"><div class="k"><i>${i+1}</i><em></em></div><div class="box"><span class="ty">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p><span class="src">${s[3]}</span>${s[4]?`<span class="cond">${s[4]}</span>`:''}</div></div>`).join('')}</div>
+  <div class="side-note">
+    <div class="box"><h4>Read by</h4><p>VAT ledger export, 3PL XML export, item tracking pages, reconciliation reports — 4 other processes use the same value.</p></div>
+    <div class="box"><h4>Typical use</h4><p>“Why is the declaration empty on this invoice?” — follow the steps and see at which check the value was lost.</p></div>
+  </div>`;
+}
+
+/* ---------- 6. Development & testing ---------- */
+function renderDev(c){
+  c.innerHTML=`
+  <div class="task"><span class="tl">Task</span><span>Block sending an e-invoice when the customer has no e-invoice address. Show a clear error to the user.</span><span class="pill both">PE-932.01</span></div>
+  <div class="dev">
+    <div class="box"><h4>Context N.Atlas gives your agent</h4>
+      <ul class="ctx">
+        <li><span class="mono m">get_process</span><div><b>Send e-invoice</b> — 5 preconditions, 2 success paths, 16 stop conditions; where to add the new check</div></li>
+        <li><span class="mono m">get_impact</span><div>Called from 1 page action and 1 batch job; no other modification writes this field</div></li>
+        <li><span class="mono m">trace_field</span><div><b>E-Invoice Address</b> — entered on the customer card, read only in this process</div></li>
+        <li><span class="mono m">get_closure</span><div>3 objects to export into the working copy: codeunit 50410, table 18, page 21</div></li>
+        <li><span class="mono m">get_scenarios</span><div>18 existing scenarios to keep green + the new one to add</div></li>
+      </ul>
+      <p class="src" style="margin-top:8px">facts from code, not guesses — the agent cites each source</p>
+    </div>
+    <div class="dcol">
+      <div class="box code"><h4>Working copy · codeunit 50410 · diff before import</h4>
+<pre><span class="c">  </span><span class="k">PROCEDURE</span> SendEInvoice(<span class="k">VAR</span> SalesInvHeader : <span class="t">Record 112</span>);
+<span class="c">  </span><span class="k">BEGIN</span>
+<span class="c">  </span>  SalesInvHeader.TESTFIELD(<span class="s">"E-Invoice Sent"</span>,<span class="k">FALSE</span>);
+<span class="c">  </span>  Customer.GET(SalesInvHeader.<span class="s">"Bill-to Customer No."</span>);
+<span class="c">  </span>  Customer.TESTFIELD(<span class="s">"VAT Registration No."</span>);
+<span class="add">+   <span class="k">IF</span> Customer.<span class="s">"E-Invoice Address"</span> = <span class="s">''</span> <span class="k">THEN</span></span>
+<span class="add">+     <span class="k">ERROR</span>(Text010,Customer.<span class="s">"No."</span>);</span>
+<span class="c">  </span>  EDocSetup.GET;</pre></div>
+      <div class="box"><h4>Tests updated from scenarios</h4>
+        <table class="tt"><tbody>
+          <tr><td>TC-19</td><td><span class="pill err">new</span></td><td>Customer without e-invoice address → «Send e-invoice» → error, nothing sent</td></tr>
+          <tr><td>TC-01</td><td><span class="pill ok">re-run</span></td><td>Prices incl. VAT → sent, e-invoice no. filled</td></tr>
+          <tr><td>TC-03</td><td><span class="pill ok">re-run</span></td><td>Already sent → error, nothing changes</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+  <div class="flow5"><span>Task</span><i>→</i><span>Context from N.Atlas</span><i>→</i><span>Agent edits the working copy</span><i>→</i><span>Tests from scenarios</span><i>→</i><span>Diff review</span><i>→</i><span class="me">Your team imports into NAV</span></div>`;
+}
+
+const ORDER=['imap','fmap','pass','imp','trace','dev'];
+const A={
+ imap:{t:'Integration map',q:'Which external systems does our NAV exchange data with — and what goes each way?',scope:'Whole database',mcp:'get_integrations',cap:'Integration map — every external system, every flow, the NAV objects behind it. Click a system.',r:renderIMap},
+ fmap:{t:'Customization map',q:'What have we actually built on top of standard NAV over the years?',scope:'Whole database',mcp:'list_features',cap:'Customization map — 756 features in 14 business areas, with findings on what is not real functionality.',r:renderFMap},
+ pass:{t:'Process discovery · Send e-invoice',q:'What happens when a user presses this button — and when does it fail?',scope:'PE-932.01 · E-Invoicing',mcp:'get_process',cap:'Process discovery — one user action: preconditions, success paths, stop conditions, data, document, integration.',r:renderPass},
+ dev:{t:'Development & testing · New check for e-invoicing',q:'What does my AI agent need to know to change this safely — and how do we prove it works?',scope:'PE-932.01 · E-Invoicing',mcp:'get_closure',cap:'Development & testing — N.Atlas gives your agent the full context: process, impact, fields, objects to export, scenarios to keep green.',r:renderDev},
+ imp:{t:'Impact analysis · Dispatch advice for retail chains',q:'What will this change touch, and what should we retest?',scope:'Dispatch advice builder',mcp:'get_impact',cap:'Impact analysis — from one procedure to entry points, scenarios, data, external systems and other modifications.',r:renderImp},
+ trace:{t:'Field trace · Customs Declaration No.',q:'Where is this value entered, and how does it reach the outgoing document?',scope:'Field · Customs Declaration No.',mcp:'trace_field',cap:'Field trace — where a value is entered, which checks it passes, where it ends up.',r:renderTrace}
+};
+const items=[...document.querySelectorAll('.it[data-a]')];
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+ORDER.forEach(k=>{const b=document.createElement('button');b.className='rc';b.dataset.a=k;b.textContent=A[k].t.split(' · ')[0];rail.appendChild(b);
+  const d=document.createElement('span');d.dataset.a=k;dots.appendChild(d);});
+let ci=-1;
+function show(k){
+  ci=ORDER.indexOf(k);const a=A[k];
+  document.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle(x.classList.contains('it')||x.classList.contains('rc')?'on':'on',x.dataset.a===k));
+  document.getElementById('a-title').textContent=a.t;
+  document.getElementById('a-q').innerHTML='Answers <b>«'+esc(a.q)+'»</b>';
+  const sc=document.getElementById('t-scope');sc.textContent=a.scope;sc.classList.remove('hot');void sc.offsetWidth;sc.classList.add('hot');setTimeout(()=>sc.classList.remove('hot'),900);
+  document.getElementById('t-mcp').innerHTML='MCP · <b>'+a.mcp+'</b>';
+  document.getElementById('cap').textContent=(ci+1)+' / '+ORDER.length+' · '+a.cap;
+  document.getElementById('view').scrollTop=0;
+  a.r(document.getElementById('canvas'));
+  const rc=rail.querySelector('.rc.on');if(rc)rail.scrollLeft=rc.offsetLeft-12;
+}
+document.querySelectorAll('.it[data-a],.rc,.car-dots span').forEach(b=>b.addEventListener('click',()=>{window.__touched=true;show(b.dataset.a);}));
+document.getElementById('prev').onclick=()=>{window.__touched=true;show(ORDER[(ci-1+ORDER.length)%ORDER.length]);};
+document.getElementById('next').onclick=()=>{window.__touched=true;show(ORDER[(ci+1)%ORDER.length]);};
+show('imap');
+</script>
+</body></html>
