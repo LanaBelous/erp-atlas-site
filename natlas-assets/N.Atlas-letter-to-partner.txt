@@ -7,7 +7,7 @@ We are looking at N.Atlas from N.Progression. It builds one model of how our sys
 We want it to make the support you provide faster, not to replace it. Our intention is that your consultants and developers use N.Atlas on our systems.
 
 WHAT WE WOULD ASK OF YOU
-1. If we start with NAV: make a text (.txt) export of all application objects from our NAV database — objects only, no data. The setup guide is here: https://erp-atlas.com/#downloads
+1. If we start with NAV: make a text (.txt) export of all application objects from our NAV database — objects only, no data. The setup guide is here: https://www.nprogression.com/tools/n-atlas#downloads
 2. If we go for the wider model (Full Atlas): take part in the discovery for the systems you support and help us agree which sources go into it.
 3. Join a 30-minute intro call with N.Progression on [date options].
 4. If it works for you, use N.Atlas for our tickets, change requests and projects.
