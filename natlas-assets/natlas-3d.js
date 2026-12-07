@@ -286,5 +286,5 @@
  var bg=h.querySelector('.np-burger');bg.addEventListener('click',function(){var o=h.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  h.querySelectorAll('.np-panel a, a.np-top').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');h.querySelectorAll('.np-dd.open').forEach(function(x){x.classList.remove('open')})})});
 })();
-(function(){var v=document.getElementById('natlasVideo');if(!v)return;var s=v.closest('.vid'),b=s.querySelector('.vid-play');
+(function(){var v=document.getElementById('natlasVideo');if(!v)return;var s=v.closest('.vid');if(!s)return;var b=s.querySelector('.vid-play');if(!b)return;
  b.addEventListener('click',function(){v.play();});v.addEventListener('play',function(){s.classList.add('playing')});v.addEventListener('ended',function(){s.classList.remove('playing')});})();
